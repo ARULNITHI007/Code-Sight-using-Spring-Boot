@@ -15,19 +15,15 @@ public class CorsConfig {
 
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-
                 registry.addMapping("/api/**")
-                        .allowedOrigins(
+                        .allowedOriginPatterns(
+                                "https://*.vercel.app",
                                 "http://localhost:5173",
-                                "http://127.0.0.1:5173",
-                                "https://code-sight-kw3lkcbun-arul007.vercel.app"
+                                "http://127.0.0.1:5173"
                         )
                         .allowedMethods(
-                                "GET",
-                                "POST",
-                                "PUT",
-                                "PATCH",
-                                "OPTIONS"
+                                "GET", "POST", "PUT",
+                                "PATCH", "DELETE", "OPTIONS"
                         )
                         .allowedHeaders("*")
                         .allowCredentials(false)
